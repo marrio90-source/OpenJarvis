@@ -28,7 +28,7 @@ persona_name = ""                   # vacío = usa SOUL.md / USER.md de la carpe
 
 [system_prompt]
 include_current_time = true
-# timezone = "America/Mexico_City"  # pon tu zona horaria (nombre IANA)
+timezone = "America/Argentina/Buenos_Aires"
 
 [speech]
 # Voz para `jarvis chat --voice`. Kokoro corre local y gratis.
