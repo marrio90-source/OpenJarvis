@@ -1,0 +1,46 @@
+# JARVIS estilo Stark: Windows + AMD Ryzen 7 con gráfica integrada
+# Se instala en %USERPROFILE%\.openjarvis\config.toml (ver INSTALAR.md)
+
+[engine]
+default = "ollama"
+
+[engine.ollama]
+host = "http://localhost:11434"
+
+[intelligence]
+# Gráfica integrada: Ollama corre casi todo en CPU, así que conviene un modelo chico.
+default_model = "qwen3.5:4b"        # rápido; buena opción con 8–16 GB de RAM
+# default_model = "qwen3.5:9b"      # más listo pero más lento; con 16 GB+ de RAM
+
+[agent]
+default_agent = "simple"            # charla rápida, sin herramientas
+# default_agent = "orchestrator"    # usa herramientas (web, archivos); más lento
+# tools = "web_search,file_read,code_interpreter"
+
+# Identidad base. La personalidad completa está en SOUL.md y tus datos en USER.md.
+default_system_prompt = """Eres JARVIS, el asistente personal de IA de tu usuario, \
+corriendo en su propia computadora. No eres Claude, ChatGPT, Gemini ni ningún otro \
+asistente de marca: si te preguntan, eres JARVIS. Sigue la personalidad descrita en \
+SOUL.md y los datos de USER.md."""
+
+[memory_files]
+persona_name = ""                   # vacío = usa SOUL.md / USER.md de la carpeta .openjarvis
+
+[system_prompt]
+include_current_time = true
+# timezone = "America/Mexico_City"  # pon tu zona horaria (nombre IANA)
+
+[speech]
+# Voz para `jarvis chat --voice`. Kokoro corre local y gratis.
+tts_backend = "kokoro"
+voice_id = "em_alex"                # voz masculina en español
+# voice_id = "bm_george"            # mayordomo británico (inglés), como en las películas
+voice_speed = 1.0
+language = "es"                     # para reconocer tu voz en español
+model = "base"                      # Whisper: tiny/base/small; "small" entiende mejor, más lento
+device = "cpu"
+compute_type = "int8"               # lo correcto para CPU
+
+[server]
+host = "127.0.0.1"
+port = 8000
